@@ -1,0 +1,92 @@
+# Input configuration of the synthetic tree written by tools/make_synthetic_data.py (public; invented data).
+schema: kcnh2-inputs/1
+synthetic: true
+inputs:
+  mayo_workbook:
+    path: "data/raw/events/usa_site_workbook.xlsx"
+    sha256: "00caf2f6f2768548aa645e94326dac3fdfc4a4ec77106e66e500e3d99629eb51"
+    role: raw
+  mayo_workbook_probands:
+    path: "data/raw/events/usa_site_workbook_probands.xlsx"
+    sha256: "8140bd5759be15131ed3072e797f8c64724c4883137b917f4052e345acc5fc98"
+    role: raw
+  milan_workbook:
+    path: "data/raw/events/italy_site_workbook.xlsx"
+    sha256: "ef16439a42860073530986200b42e105b48281b7c39527fd6f22d8e6f5bb3105"
+    role: raw
+  japan_return_march:
+    path: "data/raw/events/japan_return_first.xlsx"
+    sha256: "2a17295750610caced483f1de69fb36ce75636a99c6e1f11665b2d72b98c81fe"
+    role: raw
+  japan_return_november:
+    path: "data/raw/events/japan_return_second.xlsx"
+    sha256: "b7ff0c53032a6b5d5c83145d05e7974624144c5a2cb908034f9867842f125f1c"
+    role: raw
+  japan_receipt:
+    path: "data/raw/events/japan_source_receipt.json"
+    sha256: "ae624d5e1b3d1f5f31ba59ace0e38ae195f586e45db636a27926ab31b74ce3ba"
+    role: raw
+  bichat_events:
+    path: "data/raw/events/france_events_return.xlsx"
+    sha256: "8753b76f8eb9f6456f7611000fd339cd81dc29eb4dd21bd8e1245bbdc9fb549e"
+    role: raw
+  bichat_full_original:
+    path: "data/raw/events/france_full_cohort/france_registry_original.xlsx"
+    sha256: "933e5be0ff8870a4376a391356b57639b091605666f0e23eeac8e0914d729ac3"
+    role: raw
+  bichat_full_revised:
+    path: "data/raw/events/france_full_cohort/france_registry_revised.xlsx"
+    sha256: "04a7642083569bd02d3ae6ca37677c1a08edfcaef10e084f3deef8610324e816"
+    role: raw
+  bichat_variant_questions:
+    path: "data/raw/events/france_full_cohort/france_variant_answers.xlsx"
+    sha256: "3e35ea4f4db75983631ef00b1aedd240c865a9b6cc50e64a8fb867c177636824"
+    role: raw
+  bichat_reformatted:
+    path: "data/raw/events/france_return_reformatted.xlsx"
+    sha256: "aa3d218e5766bf36a3733ecb68323708947f87dcb675dc558764403a4b032e7a"
+    role: raw
+  bichat_receipt:
+    path: "data/raw/events/france_full_cohort/source_receipt.json"
+    sha256: "c766ba133fd12f27d6f381d6b469a001c4fd98976bf3336d6c16de16a985dac6"
+    role: raw
+  legacy_combined_fr_it:
+    path: "data/raw/events/legacy_combined_fr_it.csv"
+    sha256: "ba6d3b67052ab12b0e8510a3be369c551eef042926d6eb9149bfcc13ce76a103"
+    role: raw
+  clinvar_snapshot:
+    path: "data/raw/features/clinvar_kcnh2_synthetic.json.gz"
+    sha256: "4b6411c3f7b9515e300211b2ec394ec1cd82461796053cc493df664442078537"
+    role: raw
+  alphamissense:
+    path: "data/raw/features/Q12809.alpha.missense.txt"
+    sha256: "1b4b69a937bbc2df137fc08a342645387dccfc9cadf809da0efd874c960ec890"
+    role: raw
+  france_processed:
+    path: "data/raw/events/processed/france_kcnh2_breakthrough_20260417.csv"
+    sha256: null
+    role: generated
+  japan_processed_march:
+    path: "data/raw/events/processed/japan_kcnh2_breakthrough_20260331.csv"
+    sha256: null
+    role: generated
+  usa_processed:
+    path: "data/raw/events/processed/usa_mayo_kcnh2_breakthrough_20260127.csv"
+    sha256: null
+    role: generated
+  japan_processed_november:
+    path: "data/raw/events/processed/japan_kcnh2_breakthrough_20261130.csv"
+    sha256: null
+    role: generated
+  survival_merged:
+    path: "results/survival_analysis_v2.2_ontx_qtc_onbb/merged_survival_data_cleaned.csv"
+    sha256: null
+    role: generated
+  merged_covariates:
+    path: "data/raw/features/merged_covariates.csv"
+    sha256: null
+    role: generated
+  japan_overlay_legacy:
+    path: "data/raw/events/legacy_japan_overlay.csv"
+    sha256: null
+    role: absent

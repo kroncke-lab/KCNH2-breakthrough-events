@@ -1,0 +1,58 @@
+# Allow-list for the pre-publication leak scan (leak_scan.py --allow-list tools/leak_allow.txt). Public.
+# Each rule drops one finding class in named files; the reason is given above it.
+
+# Compact 8-digit numbers: file-name stamps of processed and output files, and fixed random seeds.
+ignore date_compact *
+
+# Invented records and dates: unit tests, the invented registries and the synthetic-data generator use reserved
+# ranges no site uses (Mayo-style numbers from 9000, French-style
+# numbers from 7000, Japanese-style numbers from 90000, SYN-XXX-nn) and dates on the 1st or 15th of a month.
+ignore date_iso tests/*
+ignore id_cohort_tuple tests/test_rules_genetic_scope.py
+ignore id_usa_mayo tests/fixtures/registry.synthetic.yaml
+ignore id_france_bichat tests/fixtures/registry.synthetic.yaml
+ignore id_cohort_tuple tests/test_private_registry.py
+ignore id_cohort_key tests/test_private_registry.py
+ignore date_iso tools/make_synthetic_data.py
+# "Shiga-new": <row count> in the generator's site sizes (not a record).
+ignore id_japan_centre tools/make_synthetic_data.py
+
+
+# Release decision dates written verbatim into result metadata, and the frozen v2.10 protocol text recorded in
+# provenance.json. Not patient data; changing them changes released outputs (decision for the next stage).
+ignore date_iso src/kcnh2_breakthrough/models/documented_treatment_summary.py
+ignore date_iso src/kcnh2_breakthrough/models/documented_treatment_resampling.py
+ignore date_iso src/kcnh2_breakthrough/models/heldout_sites.py
+ignore date_iso src/kcnh2_breakthrough/models/severe_events.py
+ignore date_text src/kcnh2_breakthrough/dataset/protocols/documented_prescription.md
+
+# Data-file names in code and configuration: the variant-level assay files of the laboratory (no patient data),
+# the neutral file names of the synthetic tree, placeholders, test fixtures and the scanner's own extension list.
+ignore data_file_ref tools/make_synthetic_data.py
+ignore data_file_ref tools/leak_scan.py
+ignore data_file_ref config/inputs.example.yaml
+ignore data_file_ref config/inputs.synthetic.yaml
+ignore data_file_ref tests/test_cohort_processors.py
+ignore data_file_ref src/kcnh2_breakthrough/inputs.py
+ignore data_file_ref src/kcnh2_breakthrough/ingest/variant_features.py
+ignore data_file_ref src/kcnh2_breakthrough/ingest/merge_covariates.py
+ignore data_file_ref src/kcnh2_breakthrough/ingest/reconstructed_france.py
+ignore data_file_ref src/kcnh2_breakthrough/dataset/event_timelines.py
+
+# The aggregate release of the article (PI decision: aggregate figure values may be public). Its CSV files hold
+# model-level values and Kaplan-Meier curves on a fixed 1/20-year grid, no patient rows; the one ISO date is the date
+# of the public ClinVar snapshot.
+ignore forbidden_type aggregates/*.csv
+ignore date_iso aggregates/display_values.json
+
+# The SIL Open Font License text of the bundled Liberation Sans files carries its own release date (2007).
+ignore date_text fonts/OFL.txt
+
+# The frozen public ClinVar snapshot for KCNH2 (NCBI ESummary records of the October 2026 snapshot; no patient data). Its
+# compressed JSON is scanned after decompression; NCBI submission and evaluation dates, accession-like numbers and
+# record counters match the date, phone and Japanese-ID patterns. Deny-list terms still fire.
+allow reference/clinvar_kcnh2_20261015.json.gz
+ignore date_iso reference/clinvar_kcnh2_20261015.json.gz
+ignore date_numeric reference/clinvar_kcnh2_20261015.json.gz
+ignore phone reference/clinvar_kcnh2_20261015.json.gz
+ignore id_japan_redcap reference/clinvar_kcnh2_20261015.json.gz

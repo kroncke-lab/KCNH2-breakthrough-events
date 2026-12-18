@@ -1,0 +1,40 @@
+{
+ "format": "kcnh2-aggregate-release/1",
+ "release": "2.13",
+ "synthetic": false,
+ "files": {
+  "display_values.json": {
+   "sha256": "a9fca66adf21f8e3bdfb31f4ec07e4b1a8ce80bd75d76bdb8ab5501e23c6ab3d",
+   "bytes": 99357,
+   "description": "every number printed in Tables 1, 2, S1-S3, Figures 1-3, S1-S5 and their legends and notes, with every term of every displayed Cox model and the cohort counts"
+  },
+  "km_curves_grid.csv": {
+   "sha256": "55a2b65ffccded67f7b3698a2c7d1141db40df4dfd74a7d3a3c70e9c54bc827b",
+   "bytes": 203919,
+   "description": "Kaplan-Meier curves (survival and pointwise 95% limits) of Figures 1, S2 and S5 by third of peak tail current loss, on a fixed time grid from 0 to 15 years"
+  },
+  "model_terms.csv": {
+   "sha256": "211a94d6cfa806f235a1d99056b5b9e15ff57116dc145dbe8f896b5e403b9de2",
+   "bytes": 40714,
+   "description": "every term of every displayed Cox model as fitted in Python (lifelines, Efron ties)"
+  },
+  "r_verification.csv": {
+   "sha256": "3df72510074a2d7d45baee4d6163b286726f529918682561010f47d23b97c17c",
+   "bytes": 85788,
+   "description": "every displayed Cox model refitted in R (survival, Efron ties): Python and R estimates and their differences, term by term"
+  }
+ },
+ "kaplan_meier_grid": "Each curve is the Kaplan-Meier step function evaluated at t = k/20 years (k = 0, 1, ...; step 0.05 years, about 18 days) from 0 to 15 years: the value at each grid point includes every event at or before it. Event and censoring days cannot be read from it.",
+ "content": "Aggregate values only: no patient-level row, identifier or date. Counts below five appear only where the article prints them.",
+ "software": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "lifelines": "0.30.0",
+  "matplotlib": "3.10.9",
+  "platform": "linux",
+  "r": "4.4.1",
+  "survival": "3.6.4"
+ }
+}

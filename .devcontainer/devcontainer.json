@@ -1,0 +1,22 @@
+// GitHub Codespaces / VS Code dev container for redrawing the figures and tables from the aggregate values.
+// After the container starts: make figures   (or: make displays, make check)
+// R is not included here; the whole pipeline on synthetic data (make synthetic) runs with the Dockerfile or
+// environment.yml, or in the "synthetic" job of .github/workflows/reproduce.yml.
+{
+  "name": "kcnh2-breakthrough (figures)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "containerEnv": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "PYTHONHASHSEED": "0",
+    "MPLBACKEND": "Agg",
+    "SOURCE_DATE_EPOCH": "1767225600"
+  },
+  "postCreateCommand": "python -m pip install --no-deps -r requirements-lock.txt && python -m pip install --no-deps -e . && python -m pip check",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Invented registry for unit tests: one row per table, records in the reserved SYN- format.
+schema: kcnh2-registry/1
+spec_version: "2.13"
+synthetic: true
+entries:
+  - {row: S001, table: USA_DATE_CORRECTIONS, category: date_fix, site: usa, centre: null, record: "SYN-USA-01", field: "2nd_event_date", source_value: "1/1/20100", used_value: "2010-01-01", reason: "invented: year typo", decided_in: "v2"}
+  - {row: S002, table: JAPAN_DROP_DUPLICATES, category: duplicate_record, site: japan, centre: "SYN-CENTRE", record: "SYN-JPN-01", reason: "invented duplicate"}
+  - {row: S003, table: JAPAN_EXCLUDE, category: exclusion_not_kcnh2, site: japan, centre: "SYN-CENTRE", record: "SYN-JPN-02", reason: "site cell note: invented"}
+  - {row: S004, table: JAPAN_QTC_TEXT, category: qtc_text, site: japan, centre: "SYN-CENTRE", record: "SYN-JPN-03", field: "qtc_baseline", source_value: "470 on BB", used_value: "470.0", reason: "invented"}
+  - {row: S005, table: FRANCE_BB_START_AGE, category: start_age_text, site: france, record: "SYN-FRA-01", used_value: "5", used_unit: months, reason: "invented: months"}
+  - {row: S006, table: FRANCE_BB_START_AGE, category: start_age_text, site: france, record: "SYN-FRA-02", used_value: "10", used_unit: days, reason: "invented: days"}
+  - {row: S007, table: FRANCE_BB_START_AGE, category: start_age_text, site: france, record: "SYN-FRA-03", used_value: "0.0", used_unit: years, reason: "invented: birth"}
+  - {row: S008, table: FRANCE_EXCLUDE, category: exclusion_untreated, site: france, record: "SYN-FRA-04", reason: "untreated (invented)"}
+  - {row: S009, table: FRANCE_VARIANT_FIX, category: variant_label, site: france, record: "SYN-FRA-05", source_value: "A1B", used_value: "A1C", reason: "invented"}
+  - {row: S010, table: SECOND_GENE_PATHOGENIC, category: exclusion_second_gene, site: usa, record: "SYN-USA-02", evidence: "invented truncating variant"}
+  - {row: S011, table: MAYO_EXCLUDE_V24, category: exclusion_label_mismatch, site: usa, record: "SYN-USA-03", reason: "variant label matches KCNQ1", evidence: "invented"}
+  - {row: S012, table: MAYO_KCNQ1_VUS_RELATIVES, category: sensitivity_exclusion, site: usa, record: "SYN-USA-04"}
+  - {row: S013, table: FRANCE_NOT_CARRIED, category: source_row_not_carried, site: france, record: "SYN-FRA-06", code: "E2", reason: "invented"}
+  - {row: S014, table: FRANCE_ADD_FROM_WORKBOOK, category: added_from_source, site: france, record: "SYN-FRA-07", reason: "invented"}
+  - {row: S015, table: FRANCE_BB_START_OTHER_BB, category: start_inferred, site: france, record: "SYN-FRA-08", used_value: "12.0", reason: "invented"}
+  - {row: S016, table: FRANCE_BB_START_AT_DIAGNOSIS, category: start_inferred, site: france, record: "SYN-FRA-09", reason: "invented"}
+  - {row: S017, table: JAPAN_BB_STOP_AGE, category: stop_documented, site: japan, centre: "SYN-CENTRE", record: "SYN-JPN-04", used_value: "20.0", reason: "invented"}
+  - {row: S018, table: FRANCE_BB_STOP_AGE, category: stop_inferred, site: france, record: "SYN-FRA-10", used_value: "15.0", reason: "invented"}
+  - {row: S019, table: FRANCE_SOURCE_VALUE_FIX, category: source_value_fix, site: france, record: "SYN-FRA-11", field: "age_at_diagnosis_rev", used_value: "30", reason: "invented"}
+  - {row: S020, table: JAPAN_VARIANT_NOTES, category: variant_note, site: japan, record: "SYN-JPN-05", reason: "invented note"}
+  - {row: S021, table: JAPAN_DUPLICATE_SENSITIVITY, category: sensitivity_drop, site: japan, record: "SYN-JPN-06", code: drop_one}
+  - {row: S022, table: JAPAN_DUPLICATE_SENSITIVITY, category: sensitivity_drop, site: japan, record: "SYN-JPN-06", code: drop_both}
+  - {row: S023, table: JAPAN_DUPLICATE_SENSITIVITY, category: sensitivity_drop, site: japan, record: "SYN-JPN-07", code: drop_both}
+  - {row: S024, table: FRANCE_IDENTITY_ANSWER, category: identity_answer, site: france, record: "SYN-FRA-12", field: longitudinal, source_value: "A10B|c.28A>G", used_value: "A10B|c.400C>T", code: unresolved, reason: "invented"}
+  - {row: S025, table: FRANCE_IDENTITY_ANSWER, category: identity_answer, site: france, record: "SYN-FRA-13", field: registry, source_value: "C20D|c.58G>A", used_value: "C20E|", code: resolved, reason: "invented"}
+  - {row: S026, table: FRANCE_IDENTITY_UNRESOLVED, category: identity_unresolved, site: france, record: "SYN-FRA-12", source_value: "A10B", reason: "invented"}
+  - {row: S027, table: FRANCE_CDNA_TYPO, category: label_typo, site: france, record: null, field: "C.31A>G", source_value: "A01B", used_value: "A10B", reason: "invented"}
+  - {row: S028, table: USA_POSITION_TYPO, category: label_typo, site: usa, record: null, source_value: "a99991b", used_value: "A9999B", reason: "invented"}
+  - {row: S029, table: USA_FEATURE_KEY, category: label_key, site: usa, record: null, source_value: "Xaa5del", used_value: "X5Del", reason: "invented"}
+  - {row: S030, table: ITALY_FEATURE_KEY, category: label_key, site: italy, record: null, source_value: "X6dup", used_value: "p.Xaa6dup", reason: "invented"}

@@ -1,0 +1,14 @@
+Data licence
+
+Copyright (c) 2026 the authors
+
+The aggregate values released with this repository (the files in aggregates/ and the figure and table values the pipeline writes from
+them) and the synthetic data (the files written by tools/make_synthetic_data.py, the invented
+registries in tests/fixtures/ and config/inputs.synthetic.yaml) are licensed under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0). You may share and adapt them for any purpose if you give appropriate credit,
+link to the licence and indicate whether changes were made.
+
+Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code is licensed separately under the MIT licence (LICENSE). Third-party data keep their own terms (see
+README.md). No patient-level data are part of this repository or covered by this licence.

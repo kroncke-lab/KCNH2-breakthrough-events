@@ -1,0 +1,20 @@
+# Never copy clinical data, run outputs or private files into an image (COPY . /work in the Dockerfile).
+data/
+results/
+synthetic_run/
+logs/
+archive/
+manuscript/
+config/inputs.yaml
+tests/private/
+*.deny
+paths.env
+.pipeline_state.json
+.synthetic_state.json
+# Local environments and tool folders
+.git/
+.venv/
+.leak_scan/
+**/__pycache__/
+**/*.egg-info/
+.DS_Store

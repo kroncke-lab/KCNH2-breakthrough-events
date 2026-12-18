@@ -1,0 +1,18 @@
+# Conda environment with Python and R together (conda-forge only).
+# Create:  micromamba create -f environment.yml   (or conda env create -f environment.yml)
+# Then:    Rscript -e 'install.packages("https://cloud.r-project.org/src/contrib/Archive/survival/survival_3.6-4.tar.gz", repos=NULL, type="source")'
+#          pip install --no-deps -r requirements-lock.txt && pip install --no-deps -e .
+# conda-forge builds survival 3.6-4 only for R 4.2/4.3, so it is installed from the CRAN archive (needs the
+# compilers listed below) and needs Matrix, which conda-forge r-base does not include. Tested on Linux aarch64 and
+# x86_64: R 4.4.1 + survival 3.6-4 ran the pipeline's R steps.
+name: kcnh2-breakthrough
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - pip
+  - r-base=4.4.1
+  - r-matrix=1.7_6         # survival 3.6-4 does not build without it (conda-forge r-base has no recommended packages)
+  - r-jsonlite=2.0.0       # only for the exploratory absolute-risk and ICD-utility R scripts
+  - make
+  - c-compiler             # to build survival 3.6-4 from source

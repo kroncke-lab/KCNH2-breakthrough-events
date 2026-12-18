@@ -1,0 +1,453 @@
+# Invented record-level registry matching the synthetic data (tools/make_synthetic_data.py, seed 20261203).
+# Public: every record is synthetic. Schema kcnh2-registry/1.
+schema: kcnh2-registry/1
+synthetic: true
+entries:
+  - row: "S001"
+    table: "USA_DATE_CORRECTIONS"
+    category: "date_fix"
+    site: "usa"
+    centre: null
+    record: "MAYO_9087"
+    field: "3rd_qtc_date"
+    source_value: "6/32/02"
+    used_value: "2002-06-19"
+    used_unit: null
+    code: null
+    reason: "invalid day (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S002"
+    table: "USA_DATE_CORRECTIONS"
+    category: "date_fix"
+    site: "usa"
+    centre: null
+    record: "MAYO_9020"
+    field: "3rd_treatment_start_date"
+    source_value: "2021-2023"
+    used_value: "2021-01-01"
+    used_unit: null
+    code: null
+    reason: "range; start of range taken (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S003"
+    table: "JAPAN_DROP_DUPLICATES"
+    category: "duplicate_record"
+    site: "japan"
+    centre: "Shiga-new"
+    record: "93162"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "duplicate of SUMS 92001 (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S004"
+    table: "JAPAN_DROP_DUPLICATES"
+    category: "duplicate_record"
+    site: "japan"
+    centre: "Shiga-new"
+    record: "93163"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "duplicate of SUMS 92002 (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S005"
+    table: "JAPAN_DROP_DUPLICATES"
+    category: "duplicate_record"
+    site: "japan"
+    centre: "Shiga-new"
+    record: "93164"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "duplicate of SUMS 92003 (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S006"
+    table: "JAPAN_EXCLUDE"
+    category: "exclusion_not_kcnh2"
+    site: "japan"
+    centre: "Shiga-new"
+    record: "93165"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "site cell note: carries a KCNQ1 variant only"
+    evidence: null
+    decided_in: null
+  - row: "S007"
+    table: "JAPAN_QTC_TEXT"
+    category: "qtc_text"
+    site: "japan"
+    centre: "Shiga-new"
+    record: "93007"
+    field: "qtc_baseline"
+    source_value: "472 on BB"
+    used_value: "472.0"
+    used_unit: null
+    code: null
+    reason: "on-BB QTc typed in the baseline column"
+    evidence: null
+    decided_in: null
+  - row: "S008"
+    table: "FRANCE_BB_START_AGE"
+    category: "start_age_text"
+    site: "france"
+    centre: null
+    record: "7008/s/y"
+    field: null
+    source_value: null
+    used_value: "0.0"
+    used_unit: "years"
+    code: null
+    reason: "'Age at BB start' 'birth' (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S009"
+    table: "SECOND_GENE_PATHOGENIC"
+    category: "exclusion_second_gene"
+    site: "usa"
+    centre: null
+    record: "MAYO_9001"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: null
+    evidence: "KCNQ1 p.Arg190Ter (truncating; synthetic)"
+    decided_in: null
+  - row: "S010"
+    table: "MAYO_EXCLUDE_V24"
+    category: "exclusion_second_gene"
+    site: "usa"
+    centre: null
+    record: "MAYO_9002"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "pathogenic second-gene variant"
+    evidence: "synthetic planted exclusion"
+    decided_in: null
+  - row: "S011"
+    table: "FRANCE_BB_START_OTHER_BB"
+    category: "start_inferred"
+    site: "france"
+    centre: null
+    record: "7021/s/y"
+    field: null
+    source_value: null
+    used_value: "27.0"
+    used_unit: null
+    code: null
+    reason: "atenolol start blank; nadolol (second drug) start (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S012"
+    table: "FRANCE_BB_START_AT_DIAGNOSIS"
+    category: "start_inferred"
+    site: "france"
+    centre: null
+    record: "7042/s/y"
+    field: null
+    source_value: null
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "nadolol, no beta-blocker start recorded (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S013"
+    table: "JAPAN_BB_STOP_AGE"
+    category: "stop_documented"
+    site: "japan"
+    centre: "NCVC"
+    record: "91001"
+    field: null
+    source_value: null
+    used_value: "31.0"
+    used_unit: null
+    code: null
+    reason: "cell note: stopped BB (synthetic)"
+    evidence: null
+    decided_in: null
+  - row: "S014"
+    table: "FRANCE_IDENTITY_ANSWER"
+    category: "identity_answer"
+    site: "france"
+    centre: null
+    record: "7412/s/y"
+    field: "longitudinal"
+    source_value: "V180F|c.2240G>A"
+    used_value: "V180F|c.632C>T"
+    used_unit: null
+    code: "unresolved"
+    reason: "invented answer (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S015"
+    table: "FRANCE_IDENTITY_ANSWER"
+    category: "identity_answer"
+    site: "france"
+    centre: null
+    record: "7317/s/y"
+    field: "registry"
+    source_value: "E575I|c.1724T>C"
+    used_value: "E575L|c.1724T>C"
+    used_unit: null
+    code: "resolved"
+    reason: "invented answer (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S016"
+    table: "FRANCE_IDENTITY_ANSWER"
+    category: "identity_answer"
+    site: "france"
+    centre: null
+    record: "7154/s/y"
+    field: "registry"
+    source_value: "P692V|c.2074A>G"
+    used_value: "V279H|c.2074A>G"
+    used_unit: null
+    code: "resolved"
+    reason: "invented answer (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S017"
+    table: "FRANCE_IDENTITY_ANSWER"
+    category: "identity_answer"
+    site: "france"
+    centre: null
+    record: "7328/s/y"
+    field: "registry"
+    source_value: "P692V|c.2074A>G"
+    used_value: "V279H|c.2074A>G"
+    used_unit: null
+    code: "resolved"
+    reason: "invented answer (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S018"
+    table: "FRANCE_IDENTITY_ANSWER"
+    category: "identity_answer"
+    site: "france"
+    centre: null
+    record: "7240/s/y"
+    field: "longitudinal"
+    source_value: "G745E|c.2234T>G"
+    used_value: "G745M|"
+    used_unit: null
+    code: "resolved"
+    reason: "invented answer (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S019"
+    table: "FRANCE_IDENTITY_UNRESOLVED"
+    category: "identity_unresolved"
+    site: "france"
+    centre: null
+    record: "7412/s/y"
+    field: null
+    source_value: "V180F"
+    used_value: null
+    used_unit: null
+    code: null
+    reason: "protein and cDNA disagree (synthetic quirk)"
+    evidence: null
+    decided_in: null
+  - row: "S020"
+    table: "FRANCE_CDNA_TYPO"
+    category: "label_typo"
+    site: "france"
+    centre: null
+    record: null
+    field: "C.1253T>C"
+    source_value: "V481A"
+    used_value: "V418A"
+    used_unit: null
+    code: null
+    reason: "invented typo settled by the cDNA"
+    evidence: null
+    decided_in: null
+  - row: "S021"
+    table: "FRANCE_CDNA_TYPO"
+    category: "label_typo"
+    site: "france"
+    centre: null
+    record: null
+    field: "C.767T>C"
+    source_value: "L265P"
+    used_value: "L256P"
+    used_unit: null
+    code: null
+    reason: "invented typo settled by the cDNA"
+    evidence: null
+    decided_in: null
+  - row: "S022"
+    table: "USA_POSITION_TYPO"
+    category: "label_typo"
+    site: "usa"
+    centre: null
+    record: null
+    field: null
+    source_value: "leu4012pro"
+    used_value: "Leu401Pro"
+    used_unit: null
+    code: null
+    reason: "invented impossible position"
+    evidence: null
+    decided_in: null
+  - row: "S023"
+    table: "USA_POSITION_TYPO"
+    category: "label_typo"
+    site: "usa"
+    centre: null
+    record: null
+    field: null
+    source_value: "l4012p"
+    used_value: "L401P"
+    used_unit: null
+    code: null
+    reason: "invented impossible position"
+    evidence: null
+    decided_in: null
+  - row: "S024"
+    table: "USA_POSITION_TYPO"
+    category: "label_typo"
+    site: "usa"
+    centre: null
+    record: null
+    field: null
+    source_value: "gly9255ser"
+    used_value: "Gly925Ser"
+    used_unit: null
+    code: null
+    reason: "invented impossible position"
+    evidence: null
+    decided_in: null
+  - row: "S025"
+    table: "USA_POSITION_TYPO"
+    category: "label_typo"
+    site: "usa"
+    centre: null
+    record: null
+    field: null
+    source_value: "g9255s"
+    used_value: "G925S"
+    used_unit: null
+    code: null
+    reason: "invented impossible position"
+    evidence: null
+    decided_in: null
+  - row: "S026"
+    table: "USA_FEATURE_KEY"
+    category: "label_key"
+    site: "usa"
+    centre: null
+    record: null
+    field: null
+    source_value: "Arg27del"
+    used_value: "R27Del"
+    used_unit: null
+    code: null
+    reason: "invented: three-letter label; feature key R27Del"
+    evidence: null
+    decided_in: null
+  - row: "S027"
+    table: "ITALY_FEATURE_KEY"
+    category: "label_key"
+    site: "italy"
+    centre: null
+    record: null
+    field: null
+    source_value: "S62dup"
+    used_value: "p.Ser62dup"
+    used_unit: null
+    code: null
+    reason: "invented: dup label; feature key p.Ser62dup"
+    evidence: null
+    decided_in: null
+  - row: "S028"
+    table: "ITALY_FEATURE_KEY"
+    category: "label_key"
+    site: "italy"
+    centre: null
+    record: null
+    field: null
+    source_value: "V112_V115dupVTGV"
+    used_value: "p.Val112_Val115dupVTGV"
+    used_unit: null
+    code: null
+    reason: "invented: dup label; feature key p.Val112_Val115dupVTGV"
+    evidence: null
+    decided_in: null
+  - row: "S029"
+    table: "LABEL_ALIAS"
+    category: "label_alias"
+    site: "any"
+    centre: null
+    record: null
+    field: null
+    source_value: "K757,L760DUP"
+    used_value: "K757_L760DUP"
+    used_unit: null
+    code: null
+    reason: "invented spelling of one variant"
+    evidence: null
+    decided_in: null
+  - row: "S030"
+    table: "LABEL_ALIAS"
+    category: "label_alias"
+    site: "any"
+    centre: null
+    record: null
+    field: null
+    source_value: "K757,INS"
+    used_value: "K757_L760DUP"
+    used_unit: null
+    code: null
+    reason: "invented spelling of one variant"
+    evidence: null
+    decided_in: null
+  - row: "S031"
+    table: "LABEL_ALIAS"
+    category: "label_alias"
+    site: "any"
+    centre: null
+    record: null
+    field: null
+    source_value: "L212PRP"
+    used_value: "L212P"
+    used_unit: null
+    code: null
+    reason: "invented typing slip in an amino-acid name"
+    evidence: null
+    decided_in: null
+  - row: "S032"
+    table: "ASSAY_KEY_FIX"
+    category: "label_key"
+    site: "any"
+    centre: null
+    record: null
+    field: null
+    source_value: "K757L"
+    used_value: "K757_L760DUP"
+    used_unit: null
+    code: null
+    reason: "invented assay key stored under a wrong key"
+    evidence: null
+    decided_in: null

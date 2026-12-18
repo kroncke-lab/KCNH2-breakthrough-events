@@ -1,0 +1,27 @@
+# Never committed: clinical data, run outputs, private configuration and private tests
+data/
+results/
+config/inputs.yaml
+tests/private/
+*.deny
+paths.env
+# Working folders of the study team (never part of the repository)
+archive/
+manuscript/
+.eq/
+# Synthetic and local runs (python tools/run_pipeline.py synthetic --work synthetic_run)
+synthetic_run/
+.pipeline_state.json
+.synthetic_state.json
+logs/
+.leak_scan/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# OS and editor files
+.DS_Store
+._*
+.venv/
+*.egg-info/
+build/

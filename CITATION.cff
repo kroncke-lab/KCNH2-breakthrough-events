@@ -1,0 +1,33 @@
+# DRAFT -- fill the bracketed fields before release. Validate with: cffconvert --validate
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this repository."
+title: "KCNH2 breakthrough events: analysis code"
+type: software
+version: "2.13"
+date-released: "[YYYY-MM-DD]"
+license: MIT
+repository-code: "[https://github.com/ORG/REPO]"
+doi: "[Zenodo DOI of this release]"
+keywords:
+  - long QT syndrome
+  - KCNH2
+  - hERG
+  - patch clamp
+  - beta-blockers
+  - survival analysis
+authors:
+  - family-names: Kroncke
+    given-names: Brett
+    affiliation: "Vanderbilt University Medical Center"
+    orcid: "[https://orcid.org/0000-0000-0000-0000]"
+  # [add the other code authors]
+preferred-citation:
+  type: article
+  title: "[article title]"
+  authors:
+    - family-names: Kroncke
+      given-names: Brett
+    # [all article authors, in order]
+  journal: "European Heart Journal"
+  year: "[year]"
+  doi: "[article DOI]"

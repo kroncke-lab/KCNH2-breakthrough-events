@@ -1,0 +1,313 @@
+# Analysis constants of release 2.13. Code reads them through src/kcnh2_breakthrough/config.py.
+# Each entry: value, unit, reason, and where it is used. "reason not recorded" means the choice was made before the
+# release without a written reason; it is listed for the authors to state.
+schema: kcnh2-analysis-constants/1
+release: "2.13"
+constants:
+
+  # Exposure scales -----------------------------------------------------------------------------------------------
+  peak_tail_raw_per_10pct:
+    value: 0.4
+    unit: raw score units (0-4 scale) per 10 percentage points of peak tail current lost
+    reason: the 0-4 score spans 0-100 % loss of wild-type current, so 0.4 units are 10 percentage points; hazard
+      ratios are reported per 10 points (ANALYSIS_RULES.md, Peak tail current loss)
+    used_in: [models/figure_values.py, rules/exposure.py]
+  trafficking_raw_per_10pct:
+    value: 0.4
+    unit: raw score units (0-4 scale) per 10 percentage points of trafficking lost
+    reason: same construction as peak tail current (ANALYSIS_RULES.md, Trafficking loss)
+    used_in: [rules/exposure.py]
+  percent_wt_per_raw_unit:
+    value: 25
+    unit: percentage points of wild-type current per raw score unit
+    reason: 4 raw units = 100 % of the wild-type range
+    used_in: [models/documented_treatment.py, models/display_values.py, rules/exposure.py]
+  clinical_example_raw_cut:
+    value: 2.8
+    unit: raw score units (2.8 = 30 % of wild-type current)
+    reason: reason not recorded (cut-off of the descriptive clinical example of release 2.11)
+    used_in: [models/documented_treatment.py]
+
+  # QTc ----------------------------------------------------------------------------------------------------------
+  qtc_min_ms:
+    value: 300
+    unit: ms
+    reason: lower plausibility bound; QTc is winsorised to 300-600 ms before modelling because values below 300 ms
+      are almost always measurement errors (ANALYSIS_RULES.md, QTc)
+    used_in: [models/qtc_imputation.py, dataset/feature_merge_legacy.py, models/display_values.py, rules/qtc.py]
+  qtc_max_ms:
+    value: 600
+    unit: ms
+    reason: upper winsorising bound; above 600 ms a linear QTc term has no useful interpretation, and the cap limits
+      the leverage of a few peri-event values on the QTc hazard ratio (ANALYSIS_RULES.md, QTc)
+    used_in: [models/qtc_imputation.py, dataset/feature_merge_legacy.py, models/display_values.py, rules/qtc.py]
+  qtc_implausible_above_ms:
+    value: 1000
+    unit: ms
+    reason: values above 1000 ms are data-entry errors (for example a misplaced decimal point) and are set to missing,
+      not winsorised (ANALYSIS_RULES.md, QTc)
+    used_in: [models/qtc_imputation.py, models/documented_treatment_resampling.py, dataset/feature_merge_legacy.py,
+              rules/qtc.py]
+  qtc_unit_ms:
+    value: 10
+    unit: ms per model unit
+    reason: hazard ratios for QTc are reported per 10 ms (ANALYSIS_RULES.md, Primary model)
+    used_in: [dataset/first_visit_cohort.py, models/display_values.py, models/specifications.py, rules/qtc.py]
+  imputation_qtc_centre_ms:
+    value: 480.0
+    unit: ms
+    reason: reason not recorded (centre of the QTc terms in the imputation model)
+    used_in: [models/qtc_imputation.py]
+  imputation_age_centre_years:
+    value: 20
+    unit: years
+    reason: reason not recorded (centre of the age term in the imputation model, which is per 10 years)
+    used_in: [models/qtc_imputation.py]
+
+  # Time ---------------------------------------------------------------------------------------------------------
+  days_per_year:
+    value: 365.25
+    unit: days
+    reason: converts day counts to years; 365.25 averages over leap years
+    used_in: [ingest/mayo.py, harmonise/combine.py, private_registry.py, rules/record_corrections.py,
+              rules/time_zero.py]
+  max_plausible_followup_years:
+    value: 75.0
+    unit: years
+    reason: longer follow-up on a beta-blocker is not clinically plausible and is treated as a data error
+    used_in: [dataset/feature_merge_legacy.py, rules/follow_up.py]
+  km_logrank_horizons_years:
+    value: [15, 20]
+    unit: years
+    reason: 15 years is the horizon of the Kaplan-Meier figures; reason for also testing at 20 years not recorded
+    used_in: [models/documented_treatment.py]
+  km_risk_table_times_years:
+    value: [0, 5, 10, 15, 20]
+    unit: years
+    reason: reason not recorded (times of the numbers-at-risk table)
+    used_in: [models/documented_treatment.py]
+
+  # Variant regions ----------------------------------------------------------------------------------------------
+  pore_first_residue:
+    value: 550
+    unit: KCNH2 residue number
+    reason: pore region as defined by Moss et al., Circulation 2002;105:794-9
+    used_in: [models/pore_sensitivity.py, models/figure_values.py, r/figure_values.R,
+              models/display_values.py]
+  pore_last_residue:
+    value: 650
+    unit: KCNH2 residue number
+    reason: pore region as defined by Moss et al., Circulation 2002;105:794-9
+    used_in: [models/pore_sensitivity.py, models/figure_values.py, r/figure_values.R,
+              models/display_values.py]
+
+  # Resampling and imputation ------------------------------------------------------------------------------------
+  bootstrap_draws:
+    value: 1000
+    unit: variant-cluster bootstrap draws
+    reason: reason not recorded
+    used_in: [models/figure_values.py, r/figure_values.R, models/documented_treatment_resampling.py,
+              models/documented_treatment.py, models/heldout_sites.py, models/site_response_rerun.py,
+              r/fit_documented_prescription.R (passed as an argument), dataset/documented_prescription.py,
+              models/documented_treatment_summary.py]
+  imputations:
+    value: 100
+    unit: imputed data sets (multiple imputation of missing QTc)
+    reason: reason not recorded
+    used_in: [models/figure_values.py, models/documented_treatment_resampling.py, models/documented_treatment.py]
+  min_successful_draws_discrimination:
+    value: 950
+    unit: draws out of 1000
+    reason: reason not recorded (an interval for a C-index gain is reported only if at least this many draws converge)
+    used_in: [models/figure_values.py, models/documented_treatment_resampling.py, r/fit_documented_prescription.R]
+  min_successful_draws_interaction:
+    value: 900
+    unit: draws out of 1000
+    reason: reason not recorded (site-interaction and held-out refit bootstraps in R)
+    used_in: [models/figure_values.py]
+  unstable_draw_max_se:
+    value: 10
+    unit: standard error of a log hazard ratio
+    reason: reason not recorded (a bootstrap fit with any larger standard error is counted as a failed draw)
+    used_in: [models/documented_treatment_resampling.py, r/figure_values.R, r/fit_documented_prescription.R]
+
+  # Random seeds (fixed so that every draw reproduces; each number is the date the analysis was specified) -------
+  seed_discrimination_bootstrap:
+    value: 20261019
+    unit: seed
+    reason: fixed so that draws reproduce
+    used_in: [r/figure_values.R, models/documented_treatment_resampling.py, models/documented_treatment.py,
+              models/documented_treatment_summary.py, r/fit_documented_prescription.R]
+  seed_imputation:
+    value: 20261014
+    unit: seed
+    reason: fixed so that imputations reproduce
+    used_in: [models/documented_treatment_resampling.py]
+  seed_interaction_bootstrap:
+    value: 20261202
+    unit: seed
+    reason: fixed so that draws reproduce
+    used_in: [r/figure_values.R]
+  seed_heldout_bootstrap:
+    value: 20261103
+    unit: seed
+    reason: fixed so that draws reproduce
+    used_in: [models/figure_values.py, r/figure_values.R, models/heldout_sites.py]
+  seed_feature_merge_legacy:
+    value: 42
+    unit: seed
+    reason: reason not recorded (set by the step 03 feature merge; none of its outputs used later depends on it)
+    used_in: [dataset/feature_merge_legacy.py]
+
+  # Model fitting and verification tolerances --------------------------------------------------------------------
+  cox_precision:
+    value: 1.0e-9
+    unit: lifelines convergence criterion (R coxph eps)
+    reason: reason not recorded
+    used_in: [models/documented_treatment.py, models/documented_treatment_resampling.py, models/qtc_imputation.py,
+              models/figure_values.py, r/figure_values.R, r/fit_documented_prescription.R, r/verify_models.R,
+              dataset/first_visit_cohort.py]
+  cox_precision_promotion_summary:
+    value: 1.0e-10
+    unit: lifelines convergence criterion
+    reason: reason not recorded (release 2.11 promotion summary only)
+    used_in: [models/documented_treatment_summary.py]
+  r_coxph_iter_max:
+    value: 100
+    unit: iterations
+    reason: reason not recorded
+    used_in: [r/figure_values.R, r/fit_documented_prescription.R, r/verify_models.R]
+  r_parity_hr_rtol:
+    value: 5.0e-5
+    unit: relative difference between the Python and R hazard ratios
+    reason: allows for the Newton-Raphson precision of the Efron fit with 11 events at one site
+    used_in: [models/figure_values.py]
+  r_parity_rtol:
+    value: 1.0e-5
+    unit: relative difference between Python and R (interaction chi-square; release 2.11 hazard ratios)
+    reason: reason not recorded
+    used_in: [models/figure_values.py, models/documented_treatment.py]
+  r_parity_robust_ci_rtol:
+    value: 2.0e-2
+    unit: relative difference between the Python and R cluster-robust confidence limits
+    reason: reason not recorded
+    used_in: [models/figure_values.py, models/display_values.py]
+  release_reproduction_rtol:
+    value: 1.0e-8
+    unit: relative difference
+    reason: reason not recorded (the 2.13 primary model must reproduce the hazard ratio stored with the release)
+    used_in: [models/figure_values.py]
+  numeric_identity_tolerance:
+    value: 1.0e-9
+    unit: absolute difference
+    reason: two computations of the same quantity (a concordance index, a duration) are treated as equal within it
+    used_in: [models/heldout_sites.py, models/figure_values.py, models/documented_treatment_resampling.py,
+              models/qtc_imputation.py, dataset/treatment_cohort.py]
+  promotion_check_tolerance:
+    value: 1.0e-10
+    unit: absolute difference in the concordance index
+    reason: reason not recorded
+    used_in: [models/documented_treatment_summary.py]
+  severe_event_time_tolerance_years:
+    value: 1.0e-8
+    unit: years
+    reason: reason not recorded (a strict event counts as later than a first non-severe event only beyond it)
+    used_in: [dataset/event_timelines.py]
+  pore_refit_hr_tolerance:
+    value: 1.0e-8
+    unit: absolute difference in the hazard ratio
+    reason: reason not recorded (the pore supplement refits the primary model and must reproduce the stored estimate)
+    used_in: [models/pore_sensitivity.py]
+  pore_refit_hr_tolerance_synthetic:
+    value: 1.0e-3
+    unit: absolute difference in the hazard ratio
+    reason: the refit uses lifelines' default convergence, the stored fit a tighter one; synthetic data converge less
+      tightly (observed difference about 7e-5), so the check is looser in synthetic mode only
+    used_in: [models/pore_sensitivity.py]
+
+  # Display items (Figures 1-3, S1-S5; Tables 1-2, S1-S3) and their verification --------------------------------
+  usa_recent_qtc_max_lag_days:
+    value: 365
+    unit: days between the USA QTc and the start of follow-up
+    reason: the Figure S4 row on recent USA QTc values keeps USA patients only when their
+      QTc was recorded during therapy and at most this many days before entry
+    used_in: [models/figure_values.py, models/specifications.py, models/display_values.py, models/documented_treatment.py,
+              dataset/first_visit_cohort.py, dataset/documented_prescription.py]
+  km_display_horizon_years:
+    value: 15
+    unit: years
+    reason: Figures 1, S2 and S5 show Kaplan-Meier curves, the end-of-curve risk and the log-rank test to this horizon
+    used_in: [models/display_values.py, figures/aggregates.py, figures/display_figures.py]
+  km_display_times_years:
+    value: [0, 5, 10, 15]
+    unit: years
+    reason: times of the numbers at risk printed under Figures 1, S2 and S5 (and the x-axis ticks)
+    used_in: [models/display_values.py, figures/display_figures.py]
+  km_public_grid_per_year:
+    value: 20
+    unit: grid points per year (grid step 1/20 year, about 18 days)
+    reason: the public Kaplan-Meier curves are the step functions evaluated on this fixed grid from 0 to the display
+      horizon; at print size (6.5-inch figure width) a step moves by at most 0.4 mm, less than the width of the
+      drawn line, while no event or censoring day can be read from the released file
+    used_in: [models/display_values.py]
+  r_verification_rtol:
+    value: 5.0e-5
+    unit: relative difference between the Python (lifelines) and R (survival) hazard ratio, confidence limits and
+      standard error of every term of every displayed Cox model
+    reason: same tolerance as the hazard-ratio parity check of step 11 (r_parity_hr_rtol); both programs stop at the
+      convergence criterion cox_precision
+    used_in: [models/display_values.py]
+  r_verification_p_atol:
+    value: 5.0e-5
+    unit: absolute difference between the Python and R Wald P values and C-indices
+    reason: both programs stop at the convergence criterion cox_precision, which leaves estimates within about 2e-5
+      of each other (relative) and P values within about 2.5e-5 (observed at release 2.13); P values and C-indices
+      are printed to three decimals at most
+    used_in: [models/display_values.py]
+  r_verification_loglik_atol:
+    value: 1.0e-6
+    unit: absolute difference between the Python and R partial log-likelihoods
+    reason: likelihood-ratio tests in the display items are differences of these log-likelihoods
+    used_in: [models/display_values.py]
+  r_supporting_fit_eps:
+    value: 1.0e-10
+    unit: R coxph convergence criterion (eps)
+    reason: reason not recorded (the release 2.10 and 2.12 R refits use a tighter criterion than their bootstrap,
+      which uses cox_precision)
+    used_in: [r/fit_documented_prescription.R]
+  km_exact_time_note_years:
+    value: [10, 15]
+    unit: years
+    reason: the legends of Figures 1 and S2 name the events that fall exactly at these times, because each is counted
+      in the risk printed at that time (approved wording). Events exactly at 5 years are not named in
+      the approved wording; whether to name them is open for the authors
+    used_in: [models/display_values.py]
+  qtc_subgroup_max_ms:
+    value: 500
+    unit: ms (QTc before limiting to 300-600 ms)
+    reason: Figure S5 (exploratory analysis, PI decision) shows patients of the primary cohort with QTc at or below
+      this value, the conventional threshold for marked QTc prolongation during beta-blocker therapy
+    used_in: [models/specifications.py, models/display_values.py]
+  qtc_sensitivity_below_ms:
+    value: 480
+    unit: ms
+    reason: sensitivity analysis reported in the Figure S5 legend (QTc strictly below this value)
+    used_in: [models/display_values.py]
+  qtc_sweep_ms:
+    value: [450, 460, 470, 480, 490, 500, 510, 520]
+    unit: ms
+    reason: thresholds at which the Figure S5 legend reports the range of hazard ratios (QTc at or below, and below)
+    used_in: [models/specifications.py, models/display_values.py]
+  qtc_interaction_centre_ms:
+    value: 480
+    unit: ms
+    reason: QTc is centred here in the continuous peak tail x QTc interaction model of the Figure S5 legend (centring
+      does not change the likelihood-ratio test)
+    used_in: [models/specifications.py]
+  r_verification_coef_se_tol:
+    value: 1.0e-4
+    unit: difference between the Python and R coefficients in standard errors
+    reason: a term whose likelihood is flat (large standard error, seen on synthetic data) stops the two programs at
+      slightly different coefficients; such a term passes when the coefficients agree within this fraction of the
+      standard error and the log-likelihoods agree (r_verification_loglik_atol)
+    used_in: [models/display_values.py]
