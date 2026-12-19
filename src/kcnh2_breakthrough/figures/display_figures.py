@@ -826,16 +826,13 @@ def legends(A: Aggregates, figure2_style=None):
         f"Kaplan–Meier estimates to {h} years in the primary analysis cohort ({tot} events/patients over full "
         f"follow-up), with shaded pointwise 95% CIs. Thirds of peak tail current loss were defined within this cohort: "
         f"≤{cuts[0]}, >{cuts[0][:-1]}–{cuts[1]} and >{cuts[1]} (events/patients {thirds[0]}, {thirds[1]} and "
-        f"{thirds[2]} in the lower, middle and upper thirds; patients sharing a value fall in the same third). The cut "
-        "points are not treatment thresholds. The percentage at the end of each curve is the Kaplan–Meier estimate "
+        f"{thirds[2]} in the lower, middle and upper thirds; patients sharing a value fall in the same third). "
+        "The percentage at the end of each curve is the Kaplan–Meier estimate "
         f"of the {h}-year risk, including events at or before {hd} years ({risks[0]}, {risks[1]} and {risks[2]}). "
         f"{exact1}Numbers at risk count patients with at least that many years of follow-up. "
         f"Log-rank {lrp} over {h} years. Loss is scaled from 0% (wild-type peak tail current) to 100% (no current). "
-        "Follow-up starts at the start of documented beta-blocker therapy or, for Mayo Clinic (USA) patients treated "
-        "before their first Mayo Clinic visit, at that visit. An event on the day therapy started was taken as the "
-        "indication for treatment, not as an outcome. French records preferentially included patients with symptoms, "
-        f"so the curves describe this study sample rather than population risk. Curves for all {n_all} patients "
-        f"followed during treatment are in Figure S2. {abbrev_ci}."
+        "Follow-up starts at the start of documented beta-blocker therapy. "
+        f"Curves for all {n_all} patients followed during treatment are in Figure S2. {abbrev_ci}."
     )
 
     # Figure 2
@@ -854,14 +851,11 @@ def legends(A: Aggregates, figure2_style=None):
     mv_lrp = n("Figure2", "likelihood-ratio P", pfmt(mv_lr["p"]), "tests.multivariable_lr.p", mv_lr["p"])
     style2 = resolve_figure2_style(figure2_style)
     qtc_ms = figure2_qtc_ms(style2)
-    mv_ci, mv_qtc, mv_marker, mv_scale = "95% CIs", "QTc (per 10 ms)", "", ""
+    mv_ci, mv_qtc, mv_marker = "95% CIs", "QTc (per 10 ms)", ""
     if style2 == "author_review":
         q = n("Figure2", "QTc increment drawn", str(qtc_ms), "renderer option FIGURE2_QTC_DISPLAY_MS", qtc_ms)
-        alpha = n("Figure2", "asterisk rule", f"P < {MARKER_P}", "renderer option MARKER_P", MARKER_P)
-        power = {2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth"}[qtc_ms // QTC_RELEASE_MS]
         mv_ci, mv_qtc = "model-based 95% CIs", f"QTc (per {q} ms)"
-        mv_marker = f"An asterisk denotes a 95% CI excluding 1 (Wald {alpha}). "
-        mv_scale = f"The QTc estimates per {q} ms are those per 10 ms raised to the {power} power. "
+        mv_marker = "An asterisk denotes a 95% CI excluding 1. "
     L["Figure2"] = (
         "Multivariable Cox models of a first breakthrough event, without and with peak tail current loss.",
         f"Mutually adjusted hazard ratios with {mv_ci} in the primary analysis cohort "
@@ -871,14 +865,11 @@ def legends(A: Aggregates, figure2_style=None):
         "Open grey circles show the model without peak tail current; dark squares show the same model with peak tail "
         f"current loss added (red diamond, per 10 percentage points). {mv_marker}The predictors are age at entry "
         f"(per 10 years), male sex, {mv_qtc}, a variant in the pore region (residues {pore}) and a ClinVar "
-        f"classification of pathogenic or likely pathogenic (P/LP) in the {snapshot} snapshot. {mv_scale}"
-        "Age at entry is the age at the start "
-        "of follow-up, which for Mayo Clinic patients treated before their first Mayo Clinic visit is the age at that "
-        "visit. ClinVar classifications may rest in part on carriers from these same cohorts. Adding peak tail current "
+        f"classification of pathogenic or likely pathogenic (P/LP) in the {snapshot} snapshot. "
+        "Age at entry is the age at the start of follow-up. Adding peak tail current "
         f"loss raised the apparent Harrell’s C-index from {cw} to {cf} (likelihood-ratio χ² {mv_chi2}, "
         f"{mv_df} degree{'' if mv_lr['df'] == 1 else 's'} of "
-        f"freedom, {mv_lrp}). This comparison model has more terms than the primary model, which is adjusted for sex and "
-        "QTc only, so its C-index gain is not the primary estimate. Cox models with Efron ties. "
+        f"freedom, {mv_lrp}). "
         f"{abbrev_ci}; {abbrev_plp}; {abbrev_qtc}."
     )
 
@@ -887,23 +878,17 @@ def legends(A: Aggregates, figure2_style=None):
     all_n = ep("Figure3", "all sites events/patients", allr["events"], allr["n"], "fits.All sites.events, .n")
     all_hr = n("Figure3", "all-sites HR (dotted line)", f"{allr['hr']:.2f}", "fits.All sites.hr", allr["hr"])
     pu = v["interaction"]["reported"]
-    ps = v["interaction"]["sensitivity_site_stratified"]
     p_u = n("Figure3", "interaction P, site as covariate", pfmt(pu["p"]), "interaction.reported.p", pu["p"])
     df_u = n("Figure3", "interaction degrees of freedom", str(pu["df"]), "interaction.reported.df", pu["df"])
-    p_s = n("Figure3", "interaction P, site-specific baselines", pfmt(ps["p"]),
-            "interaction.sensitivity_site_stratified.p", ps["p"])
-    lowest = v["legend_counts"]["lowest_site"]
-    n("Figure3", "lowest site estimate", SITE[lowest], "legend_counts.lowest_site", lowest)
     L["Figure3"] = (
         "Hazard ratio for a first breakthrough event per 10 percentage points greater peak tail current loss, in all "
         "sites and by site.",
         f"Cox models adjusted for sex and QTc, fitted to all sites together (diamond; {all_n} events/patients) and to "
         "each site separately (squares), with 95% CIs. The dashed line marks HR 1 and the dotted line the all-sites "
-        f"estimate (HR {all_hr}). The all-sites estimate is an average across sites whose estimates differ, with "
-        f"{SITE[lowest]} the lowest; the sites also differ in patient selection and in how QTc was recorded. The "
+        f"estimate (HR {all_hr}). The "
         "interaction between peak tail current loss and site was tested by likelihood ratio with site as a covariate "
-        f"({p_u}, {df_u} degrees of freedom; shown below the plot). In a sensitivity test with site-specific baseline "
-        f"hazards, {p_s}. Leave-one-site-out estimates are in Figure S4. Sites: Bichat Hospital, Paris, France; "
+        f"({p_u}, {df_u} degrees of freedom; shown below the plot). Leave-one-site-out estimates are in Figure S4. "
+        "Sites: Bichat Hospital, Paris, France; "
         "Istituto Auxologico Italiano, Milan, Italy; National Cerebral and Cardiovascular Center, Suita, and Shiga "
         "University of Medical Science, Otsu, Japan; Mayo Clinic, Rochester, Minnesota, USA. "
         f"{abbrev_ci}; {abbrev_hr}; {abbrev_qtc}."

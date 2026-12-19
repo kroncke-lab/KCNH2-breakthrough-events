@@ -1,6 +1,6 @@
 # Peak tail current and breakthrough cardiac events in KCNH2 carriers
 
-Analysis code for [TBD: authors], "[TBD: title]", *European Heart Journal* [TBD: year, volume, DOI].
+Analysis code for Brett M. Kroncke et al., "Peak tail current predicts breakthrough events in beta-blocker-treated LQT2 patients" (manuscript in preparation; publication details and DOI [TBD]).
 
 Entries marked [TBD] are placeholders until the article details and the remaining release decisions are final.
 
@@ -54,7 +54,7 @@ columns are described in `docs/DATA_DICTIONARY.md`. This repository corresponds 
 
 ## Reproducing the figures online
 
-[![Reproduce figures](https://github.com/[TBD: owner]/[TBD: repository]/actions/workflows/reproduce.yml/badge.svg)](https://github.com/[TBD: owner]/[TBD: repository]/actions/workflows/reproduce.yml)
+[![Reproduce figures](https://github.com/kroncke-lab/KCNH2-breakthrough-events/actions/workflows/reproduce.yml/badge.svg)](https://github.com/kroncke-lab/KCNH2-breakthrough-events/actions/workflows/reproduce.yml)
 
 The workflow `.github/workflows/reproduce.yml` redraws every figure and table of the article on GitHub's machines
 after each change to the repository. Each run keeps two downloadable results (a GitHub sign-in is needed):
@@ -71,8 +71,8 @@ current loss and events, so every step runs and the figures resemble the publish
 results.
 
 ```bash
-git clone [TBD: repository URL]
-cd [TBD: repository folder]
+git clone https://github.com/kroncke-lab/KCNH2-breakthrough-events.git
+cd KCNH2-breakthrough-events
 conda env create -f environment.yml
 conda activate kcnh2-breakthrough
 Rscript -e 'install.packages("https://cloud.r-project.org/src/contrib/Archive/survival/survival_3.6-4.tar.gz", repos = NULL, type = "source")'
@@ -217,14 +217,14 @@ synthetic data and the aggregate values are in this repository [TBD: archive DOI
 
 ## Reporting a problem
 
-Please open an issue on [TBD: repository host]. Give the command you ran, the step that stopped (the runner
+Please open an issue at https://github.com/kroncke-lab/KCNH2-breakthrough-events/issues. Give the command you ran, the step that stopped (the runner
 prints it), the last lines of its log (`logs/<step>.log`) and your operating system. Only send logs from synthetic
 runs: logs of runs on the clinical data can contain patient-level values and must stay with the study team.
 
 ## Contact
 
-[TBD: corresponding author, institution and e-mail address.] Please report problems with the code as issues on
-[TBD: repository host].
+Brett M. Kroncke, Vanderbilt University Medical Center (see article correspondence upon publication). Please report problems with the code at
+https://github.com/kroncke-lab/KCNH2-breakthrough-events/issues.
 
 ## Licence
 

@@ -66,8 +66,8 @@ def test_numbers_style_is_the_earlier_design(A):
 
 def test_legends_state_the_scale_and_the_rule(A):
     review = D.legends(A, "author_review")["Figure2"][1]
-    assert "QTc (per 50 ms)" in review and "raised to the fifth power" in review
-    assert "An asterisk denotes a 95% CI excluding 1 (Wald P < 0.05)." in review
+    assert "QTc (per 50 ms)" in review and "QTc (per 10 ms)" not in review
+    assert "An asterisk denotes a 95% CI excluding 1." in review
     earlier = D.legends(A, "numbers")["Figure2"][1]
     assert "QTc (per 10 ms)" in earlier and "asterisk" not in earlier
 

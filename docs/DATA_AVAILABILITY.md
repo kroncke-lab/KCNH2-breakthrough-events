@@ -4,7 +4,7 @@
 
 The analysis code, synthetic data with the structure of the clinical source files, the aggregate values underlying
 every figure and table, and the frozen snapshot of public ClinVar records used for variant classification are
-available at [TBD: repository URL] and archived at [TBD: archive DOI]. Patient-level clinical data are held by the
+available at https://github.com/kroncke-lab/KCNH2-breakthrough-events and archived at [TBD: archive DOI]. Patient-level clinical data are held by the
 four contributing sites (Bichat Hospital, Paris; Istituto Auxologico Italiano, Milan; National Cerebral and
 Cardiovascular Center, Suita, and Shiga University of Medical Science, Otsu; Mayo Clinic, Rochester) and cannot be
 shared publicly under the ethics approvals and data-use agreements that govern them. Qualified researchers may request
@@ -38,7 +38,7 @@ access through the corresponding author; access requires approval by each contri
 
 ## How to request access
 
-Send requests to [TBD: corresponding author, institution, e-mail address]. A request should state the research
+Send requests to the corresponding author (Brett M. Kroncke, Vanderbilt University Medical Center; contact details in the article). A request should state the research
 question, the analysis plan, the data elements needed and the requesting institution's ethics approval. Each
 contributing site decides on access to its own data under its approvals and local regulations. Data are released only
 under a data-use agreement with each site that agrees. [TBD: expected response time and any conditions set by the

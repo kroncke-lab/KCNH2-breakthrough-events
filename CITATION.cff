@@ -6,7 +6,7 @@ type: software
 version: "2.13"
 date-released: "[YYYY-MM-DD]"
 license: MIT
-repository-code: "[https://github.com/ORG/REPO]"
+repository-code: "https://github.com/kroncke-lab/KCNH2-breakthrough-events"
 doi: "[Zenodo DOI of this release]"
 keywords:
   - long QT syndrome
@@ -23,7 +23,7 @@ authors:
   # [add the other code authors]
 preferred-citation:
   type: article
-  title: "[article title]"
+  title: "Peak tail current predicts breakthrough events in beta-blocker-treated LQT2 patients"
   authors:
     - family-names: Kroncke
       given-names: Brett
